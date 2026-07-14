@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+langchain==0.3.7
+langchain-mistralai==0.2.4
+langchain-core==0.3.27
+sqlalchemy
+faker
+python-dotenv
