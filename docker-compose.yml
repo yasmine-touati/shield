@@ -1,7 +1,9 @@
 services:
   app:
-    build: ./app
-    ports:
-      - "8000:8000"
+    build:
+      context: ..
+      dockerfile: demo-app/Dockerfile
     env_file:
       - .env
+    ports:
+      - "8000:8000"

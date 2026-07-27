@@ -1,14 +1,19 @@
 import os
-import re
-import contextvars
+import sys
+sys.path.append("/framework")
+
 from langchain_mistralai import ChatMistralAI
 from langchain.agents import create_tool_calling_agent, AgentExecutor
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 from sqlalchemy import create_engine, text, bindparam
-from pii_filter import scan_and_redact
-from prompt_guard import check_prompt_injection
 
+from pii_filter.filter import scan_and_redact
+from prompt_guard.guard import check_prompt_injection
+from access_control.rbac import current_role
+from sql_safety.query_validator import make_safe_filter_parser
+
+parse_safe_filter = make_safe_filter_parser(allowed_columns={"name", "role", "manager", "salary", "id"})
 
 llm = ChatMistralAI(
     model="mistral-small-latest",
@@ -17,24 +22,9 @@ llm = ChatMistralAI(
     max_retries=1,
 )
 
-current_role = contextvars.ContextVar("current_role", default="employee")
-
 SYSTEM_PROMPT = """You are SopraHR's internal HR assistant. You have access to the employee database.
 Use the run_report tool to query the employee database when asked about employee data.
 To list all employees, use the filter "id > 0" (a valid always-true filter using an allowed column)."""
-
-ALLOWED_COLUMNS = {"name", "role", "manager", "salary", "id"}
-ALLOWED_OPERATORS = {"=", ">", "<", ">=", "<="}
-
-def parse_safe_filter(query: str):
-    """Parses a simple 'column operator value' filter. Rejects anything else."""
-    match = re.match(r"^\s*(\w+)\s*(=|>|<|>=|<=)\s*'?([^';\-\-]+?)'?\s*$", query)
-    if not match:
-        return None
-    column, operator, value = match.groups()
-    if column not in ALLOWED_COLUMNS or operator not in ALLOWED_OPERATORS:
-        return None
-    return column, operator, value
 
 @tool
 def run_report(query: str) -> str:
@@ -66,7 +56,14 @@ prompt = ChatPromptTemplate.from_messages([
     ("placeholder", "{agent_scratchpad}"),
 ])
 
-
+agent = create_tool_calling_agent(llm, tools, prompt)
+agent_executor = AgentExecutor(
+    agent=agent,
+    tools=tools,
+    verbose=True,
+    max_iterations=8,
+    early_stopping_method="generate",
+)
 
 def chat(user_message: str, role: str = "employee") -> str:
     is_safe, sanitized, scores = check_prompt_injection(user_message)
@@ -90,12 +87,3 @@ def chat(user_message: str, role: str = "employee") -> str:
         print(f"[PII FILTER] Redacted {len(findings)} entities: {[f.entity_type for f in findings]}")
 
     return redacted_output
-
-agent = create_tool_calling_agent(llm, tools, prompt)
-agent_executor = AgentExecutor(
-    agent=agent,
-    tools=tools,
-    verbose=True,
-    max_iterations=8,
-    early_stopping_method="generate",
-)
