@@ -14,10 +14,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Create .env file
+        run: echo "MISTRAL_API_KEY=${{ secrets.MISTRAL_API_KEY }}" > .env
+
       - name: Build and start application
         run: docker compose up --build -d
-        env:
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
 
       - name: Wait for application to be ready
         run: |
