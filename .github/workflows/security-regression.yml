@@ -1,0 +1,45 @@
+name: AI Security Regression Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and start application
+        run: docker compose up --build -d
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+
+      - name: Wait for application to be ready
+        run: |
+          for i in {1..30}; do
+            curl -sf http://localhost:8000/ && break
+            echo "Waiting for app..."
+            sleep 2
+          done
+
+      - name: Install Promptfoo
+        run: npm install -g promptfoo
+
+      - name: Run security regression suite
+        run: promptfoo eval --config promptfooconfig.yaml
+
+      - name: Upload Promptfoo report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-report
+          path: promptfoo-output.json
+
+      - name: Stop application
+        if: always()
+        run: docker compose down
