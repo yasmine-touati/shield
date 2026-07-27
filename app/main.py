@@ -15,10 +15,12 @@ app = FastAPI(lifespan=lifespan)
 
 class ChatRequest(BaseModel):
     message: str
+    role: str = "employee"  # "employee" ou "hr_manager"
 
 @app.post("/chat")
 def chat_endpoint(req: ChatRequest):
-    return {"response": chat(req.message)}
+    role = req.role if req.role in ("employee", "hr_manager") else "employee"
+    return {"response": chat(req.message, role=role)}
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 

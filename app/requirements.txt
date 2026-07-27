@@ -6,3 +6,7 @@ langchain-core==0.3.27
 sqlalchemy
 faker
 python-dotenv
+presidio-analyzer
+presidio-anonymizer
+spacy
+llm-guard

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <title>S.H.I.E.L.D</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -40,17 +43,16 @@
     object-fit: contain;
   }
   .title {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: "Cormorant Garamond", serif;
     font-size: 22px;
     font-weight: 600;
     color: #ece9e2;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
   }
   .page-body {
     flex: 1;
     display: flex;
     justify-content: center;
-    overflow: hidden;
   }
   .chat-container {
     width: 700px;
@@ -138,17 +140,16 @@
   }
 
   .input-row {
-  padding: 16px 24px 24px;
-  display: flex;
-  position: sticky;
-  bottom: 0;
-  background: #1e1e1c;
-}
+    padding: 16px 24px 24px;
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    background: #1e1e1c;
+    z-index: 10;
+  }
   .input-box {
     flex: 1;
     display: flex;
-    position:sticky;
-    bottom: 0;
     align-items: center;
     background: #2a2a27;
     border: 1px solid #3a3a36;
