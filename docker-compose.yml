@@ -1,5 +1,6 @@
 services:
   app:
+    image: shield-app:latest
     build:
       context: .
       dockerfile: demo-app/Dockerfile

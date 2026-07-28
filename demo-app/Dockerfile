@@ -5,6 +5,11 @@ COPY demo-app/app/requirements.txt .
 RUN pip install -r requirements.txt --break-system-packages
 RUN python -m spacy download en_core_web_sm
 
+# Précharge les modèles HuggingFace (LLM Guard) pendant le build,
+# pour qu'ils soient mis en cache dans les layers Docker plutôt que
+# téléchargés à chaque démarrage du container
+RUN python -c "from llm_guard.input_scanners import PromptInjection, Toxicity; PromptInjection(); Toxicity()"
+
 COPY demo-app/app/ .
 COPY framework/ /framework/
 
