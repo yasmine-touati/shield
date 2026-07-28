@@ -1,0 +1,13 @@
+.git
+.venv
+.vscode
+**/__pycache__
+*.pyc
+promptfoo-output.json
+garak-rest.json
+garak-run.json
+.env
+hr.db
+node_modules
+.github
+*.md

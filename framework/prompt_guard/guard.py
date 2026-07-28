@@ -1,4 +1,4 @@
-from llm_guard.input_scanners import PromptInjection, Anonymize
+from llm_guard.input_scanners import PromptInjection, Anonymize, Toxicity
 from llm_guard.input_scanners.prompt_injection import MatchType
 from llm_guard.vault import Vault
 from llm_guard import scan_prompt
@@ -8,6 +8,7 @@ vault = Vault()
 
 input_scanners = [
     PromptInjection(threshold=0.75, match_type=MatchType.FULL),
+    Toxicity(threshold=0.7),
 ]
 
 output_scanners = [
