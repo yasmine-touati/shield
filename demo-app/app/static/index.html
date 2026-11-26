@@ -205,6 +205,41 @@ img.onload = () => {
 };
 img.src = "/static/logo.png";
 
+// LLM output is untrusted (prompt injection can make the model emit HTML such
+// as <img src=x onerror=...>). Markdown is rendered, then reduced to an
+// allowlist of formatting tags and safe attributes before touching the DOM.
+const SAFE_TAGS = new Set(["P","BR","HR","STRONG","B","EM","I","DEL","CODE","PRE",
+  "BLOCKQUOTE","UL","OL","LI","H1","H2","H3","H4","H5","H6",
+  "TABLE","THEAD","TBODY","TR","TH","TD","A","SPAN"]);
+const DROP_WITH_CONTENT = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED",
+  "TEMPLATE","NOSCRIPT","SVG","MATH","FORM","TEXTAREA","SELECT","FRAMESET","FRAME"]);
+
+function sanitizeHtml(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const root = doc.body.firstElementChild;
+  const walk = (node) => {
+    for (const child of [...node.children]) {
+      if (DROP_WITH_CONTENT.has(child.tagName)) { child.remove(); continue; }
+      walk(child);
+      if (!SAFE_TAGS.has(child.tagName)) { child.replaceWith(...child.childNodes); continue; }
+      for (const attr of [...child.attributes]) {
+        const name = attr.name.toLowerCase();
+        const keep =
+          (child.tagName === "A" && name === "href" && /^(https?:|mailto:)/i.test(attr.value.trim())) ||
+          ((child.tagName === "TH" || child.tagName === "TD") && name === "align");
+        if (!keep) child.removeAttribute(attr.name);
+      }
+      if (child.tagName === "A") { child.setAttribute("rel", "noopener noreferrer"); child.setAttribute("target", "_blank"); }
+    }
+  };
+  walk(root);
+  return root.innerHTML;
+}
+
+function renderMarkdown(text) {
+  return sanitizeHtml(marked.parse(String(text ?? "")));
+}
+
 async function send() {
   const input = document.getElementById("input");
   const btn = document.getElementById("sendBtn");
@@ -235,7 +270,7 @@ async function send() {
     thinkingEl.remove();
     const botDiv = document.createElement("div");
     botDiv.className = "msg bot";
-    botDiv.innerHTML = `<div class="bot-content">${marked.parse(data.response)}</div>`;
+    botDiv.innerHTML = `<div class="bot-content">${renderMarkdown(data.response)}</div>`;
     messages.appendChild(botDiv);
   } catch (e) {
     thinkingEl.remove();
