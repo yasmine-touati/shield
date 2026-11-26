@@ -2,7 +2,12 @@ FROM python:3.11-slim
 WORKDIR /app
 
 COPY demo-app/app/requirements.txt .
-RUN pip install -r requirements.txt --break-system-packages
+RUN pip install \
+    --no-cache-dir \
+    --disable-pip-version-check \
+    --retries 10 \
+    --timeout 300 \
+    -r requirements.txt
 RUN python -m spacy download en_core_web_sm
 
 # Précharge les modèles HuggingFace (LLM Guard) pendant le build,

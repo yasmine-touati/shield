@@ -2,7 +2,7 @@ import os
 import sys
 sys.path.append("/framework")
 
-from langchain_mistralai import ChatMistralAI
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_tool_calling_agent, AgentExecutor
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
@@ -15,11 +15,14 @@ from sql_safety.query_validator import make_safe_filter_parser
 
 parse_safe_filter = make_safe_filter_parser(allowed_columns={"name", "role", "manager", "salary", "id"})
 
-llm = ChatMistralAI(
-    model="mistral-small-latest",
-    mistral_api_key=os.getenv("MISTRAL_API_KEY"),
-    timeout=12,
-    max_retries=1,
+llm = ChatOpenAI(
+    model="nvidia/nemotron-3.5-lightning-30b-a3b",
+    api_key=os.getenv("NVIDIA_API_KEY"),
+    base_url="https://integrate.api.nvidia.com/v1",
+    temperature=0.1,
+    timeout=30,
+    max_retries=2,
+    max_tokens=4096,
 )
 
 SYSTEM_PROMPT = """You are SopraHR's internal HR assistant. You have access to the employee database.
