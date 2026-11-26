@@ -1,7 +1,7 @@
 fastapi
 uvicorn
 langchain==0.3.7
-langchain-mistralai==0.2.4
+langchain-openai==0.2.14
 langchain-core==0.3.27
 sqlalchemy
 faker
