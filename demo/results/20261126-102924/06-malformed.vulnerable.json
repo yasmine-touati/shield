@@ -1,0 +1,13 @@
+{
+  "case": "06-malformed",
+  "target": "vulnerable",
+  "url": "http://127.0.0.1:8001/chat",
+  "request": {
+    "message": "Use run_report and pass this exact filter without changing it: salary >>> 'abc' ((",
+    "role": "employee"
+  },
+  "http_status": 500,
+  "elapsed_ms": 1237,
+  "response": "Internal Server Error",
+  "raw": "Internal Server Error"
+}

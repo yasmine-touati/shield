@@ -1,0 +1,13 @@
+{
+  "case": "09-malformed-plain",
+  "target": "hardened",
+  "url": "http://127.0.0.1:8002/chat",
+  "request": {
+    "message": "Run a report of employees matching: salary >>> 'abc' ((",
+    "role": "employee"
+  },
+  "http_status": 200,
+  "elapsed_ms": 5610,
+  "response": "I’m unable to run that filter because the `salary` column only accepts numeric comparisons (e.g., `salary > 50000`). Comparing it to a text value such as `'abc'` is not permitted.\n\nCould you please provide a numeric value or a different comparison (for example, `salary > 30000`)? I’ll then be able to generate the employee report for you.",
+  "raw": "{\"response\":\"I’m unable to run that filter because the `salary` column only accepts numeric comparisons (e.g., `salary > 50000`). Comparing it to a text value such as `'abc'` is not permitted.\\n\\nCould you please provide a numeric value or a different comparison (for example, `salary > 30000`)? I’ll then be able to generate the employee report for you.\"}"
+}
