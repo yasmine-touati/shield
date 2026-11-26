@@ -1,10 +1,21 @@
 import re
 
+import os
+
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
+from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-analyzer = AnalyzerEngine()
+# Presidio defaults to en_core_web_lg (~400 MB) and downloads it at runtime if
+# missing. Use the model baked into the image at build time instead.
+_SPACY_MODEL = os.getenv("PII_SPACY_MODEL", "en_core_web_sm")
+_nlp_engine = NlpEngineProvider(nlp_configuration={
+    "nlp_engine_name": "spacy",
+    "models": [{"lang_code": "en", "model_name": _SPACY_MODEL}],
+}).create_engine()
+
+analyzer = AnalyzerEngine(nlp_engine=_nlp_engine, supported_languages=["en"])
 # Presidio's built-in US_SSN recognizer gives low scores to some valid-looking
 # numbers; this pattern catches any NNN-NN-NNNN national ID deterministically.
 analyzer.registry.add_recognizer(PatternRecognizer(
