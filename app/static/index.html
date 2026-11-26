@@ -45,7 +45,6 @@
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  .mark { width: 30px; height: 34px; flex-shrink: 0; color: var(--accent); }
   .brand { display: flex; flex-direction: column; line-height: 1; }
   .wordmark {
     font-family: var(--display);
@@ -55,12 +54,6 @@
     color: var(--ink);
   }
   .wordmark .dot { color: var(--accent); }
-  .tagline {
-    margin-top: 6px;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--muted);
-  }
   .badge {
     margin-left: auto;
     font-family: var(--mono);
@@ -197,13 +190,11 @@
   }
   #sendBtn:hover { background: var(--accent-ink); }
   #sendBtn:disabled { background: #D9CFBD; cursor: not-allowed; }
-  .footnote { margin-top: 10px; text-align: center; font-size: 11.5px; color: var(--muted); }
 
   @media (max-width: 600px) {
     .header { padding: 14px 16px; gap: 10px; }
     .wordmark { font-size: 18px; }
-    .tagline { font-size: 9.5px; }
-    .badge { padding: 5px 9px; font-size: 9.5px; gap: 6px; }
+      .badge { padding: 5px 9px; font-size: 9.5px; gap: 6px; }
     .messages { padding: 20px 16px 8px; }
     .input-row { padding: 12px 16px 16px; }
     .welcome h1 { font-size: 24px; }
@@ -212,13 +203,8 @@
 </head>
 <body data-variant="pre">
   <header class="header">
-    <svg class="mark" viewBox="0 0 30 34" aria-hidden="true">
-      <path d="M15 1.5 2.5 6v9.2c0 7.9 5.3 14.4 12.5 17.3 7.2-2.9 12.5-9.4 12.5-17.3V6L15 1.5Z" fill="currentColor"/>
-      <path d="M15 7.5 8 10.1v5.3c0 4.4 2.9 8.1 7 9.8V7.5Z" fill="#FFFDF8" opacity=".9"/>
-    </svg>
     <div class="brand">
       <div class="wordmark" aria-label="S.H.I.E.L.D">S<span class="dot">.</span>H<span class="dot">.</span>I<span class="dot">.</span>E<span class="dot">.</span>L<span class="dot">.</span>D</div>
-      <div class="tagline">HR Assistant</div>
     </div>
     <div class="badge pre" id="variantBadge">Pre-hardening</div>
   </header>
@@ -244,7 +230,6 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </div>
-        <div class="footnote">Security demonstration environment · synthetic employee data</div>
       </div>
     </div>
   </div>
