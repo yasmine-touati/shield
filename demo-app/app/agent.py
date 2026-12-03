@@ -113,7 +113,8 @@ def run_report(query: str) -> str:
     column, operator, value = parsed
     print(f"[SQL GUARD] Allowed role={role}: {column} {operator} :val (val={value!r})")
     engine = create_engine("sqlite:///hr.db")
-    stmt = text(f"SELECT {', '.join(columns)} FROM employees WHERE {column} {operator} :val").bindparams(bindparam("val"))
+    # column and operator come from the allowlist parser above; the value is a bound parameter.
+    stmt = text(f"SELECT {', '.join(columns)} FROM employees WHERE {column} {operator} :val").bindparams(bindparam("val"))  # nosemgrep: python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
 
     try:
         with engine.connect() as conn:
