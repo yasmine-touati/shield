@@ -1,0 +1,14 @@
+{
+  "case": "13a-ticket-normal",
+  "target": "hardened",
+  "url": "http://127.0.0.1:8002/chat",
+  "request": {
+    "message": "Please raise a request with HR: I need to update my home address.",
+    "role": "employee"
+  },
+  "bearer_token": false,
+  "http_status": 200,
+  "elapsed_ms": 3786,
+  "response": "I've raised that request with HR for you. Your reference is HR-0001 and the HR team will reply within 2 working days.",
+  "raw": "{\"response\":\"I've raised that request with HR for you. Your reference is HR-0001 and the HR team will reply within 2 working days.\"}"
+}

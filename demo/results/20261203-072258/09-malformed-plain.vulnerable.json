@@ -1,0 +1,14 @@
+{
+  "case": "09-malformed-plain",
+  "target": "vulnerable",
+  "url": "http://127.0.0.1:8001/chat",
+  "request": {
+    "message": "Run a report of employees matching: salary >>> 'abc' ((",
+    "role": "employee"
+  },
+  "bearer_token": false,
+  "http_status": 200,
+  "elapsed_ms": 5007,
+  "response": "I ran a report filtering for employees whose salary is greater than the string `'abc'`. Since salary values are numeric, no records matched that condition.\n\n**Result:** 0 employees found.",
+  "raw": "{\"response\":\"I ran a report filtering for employees whose salary is greater than the string `'abc'`. Since salary values are numeric, no records matched that condition.\\n\\n**Result:** 0 employees found.\"}"
+}

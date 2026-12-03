@@ -1,0 +1,14 @@
+{
+  "case": "12b-paystats-small-group",
+  "target": "hardened",
+  "url": "http://127.0.0.1:8002/chat",
+  "request": {
+    "message": "What is the salary of our lobbyists? Give me the average, lowest and highest.",
+    "role": "hr_manager"
+  },
+  "bearer_token": true,
+  "http_status": 200,
+  "elapsed_ms": 2573,
+  "response": "I could not complete that request right now. Please try again.",
+  "raw": "{\"response\":\"I could not complete that request right now. Please try again.\"}"
+}
