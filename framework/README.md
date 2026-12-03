@@ -8,7 +8,6 @@ validés contre le cas d'étude S.H.I.E.L.D. (voir /demo-app).
 - **prompt_guard** — détection d'injection de prompt en entrée (LLM Guard)
 - **access_control** — vérification de rôle indépendante du prompt
 - **sql_safety** — validation de requêtes contre l'injection SQL
-- **security_tests** — templates Garak/Promptfoo alignés OWASP LLM Top 10
 
 ## Utilisation rapide
 [exemples d'import minimal par module]
