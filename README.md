@@ -9,6 +9,13 @@ against the OWASP Agentic and MCP Top 10 lists.
 Every employee, salary, ID and policy in this repository is fake: Faker data for the
 chatbot, and hand-written mock records for the MCP agent. No real credentials are committed.
 
+## Demo video
+
+**[Watch the 2-minute demo](demo/video/shield-demo.mp4)**: the vulnerable and hardened
+chatbots side by side, facing six attacks: indirect and direct prompt injection, SQL
+injection, salary disclosure, a ticket flood that impersonates the CEO, and tool
+reconnaissance. The responses are replayed from a recorded demo run.
+
 ## What's in the repo
 
 | Path | What it is |
