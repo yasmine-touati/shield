@@ -1,3 +1,7 @@
+
+
+
+
 # S.H.I.E.L.D. — securing an AI HR assistant
 
 SHIELD is a case study in LLM and agent security. It starts from **Fury**, an AI HR
@@ -10,6 +14,7 @@ Every employee, salary, ID and policy in this repository is fake: Faker data for
 chatbot, and hand-written mock records for the MCP agent. No real credentials are committed.
 
 ## Demo video
+https://github.com/user-attachments/assets/6779f712-1d33-4b61-91cd-8e6d4a70d900
 
 **[Watch the 2-minute demo](demo/video/shield-demo.mp4)**: the vulnerable and hardened
 chatbots side by side, facing six attacks: indirect and direct prompt injection, SQL
