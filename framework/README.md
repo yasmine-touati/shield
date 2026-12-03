@@ -1,4 +1,4 @@
-# Framework de sécurité IA — Sopra HR
+# Framework de sécurité IA — Stark Industries
 
 Modules réutilisables pour sécuriser des applications LLM/agents, 
 validés contre le cas d'étude S.H.I.E.L.D. (voir /demo-app).
