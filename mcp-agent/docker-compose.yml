@@ -1,0 +1,35 @@
+services:
+  mcp-server:
+    image: shield-mcp-agent:latest
+    build:
+      context: ..
+      dockerfile: mcp-agent/Dockerfile
+    command: ["python", "server.py"]
+    env_file:
+      - .env
+    environment:
+      - SHIELD_MODE=${SHIELD_MODE:-hardened}
+      - SHIELD_TOOL_POISONING=${SHIELD_TOOL_POISONING:-0}
+      - SHIELD_AUDIT_LOG=/audit/mcp-server.jsonl
+    volumes:
+      - audit:/audit
+    # Not published: only the agent reaches the MCP server.
+
+  agent:
+    image: shield-mcp-agent:latest
+    depends_on:
+      - mcp-server
+    env_file:
+      - ../.env
+      - .env
+    environment:
+      - SHIELD_MODE=${SHIELD_MODE:-hardened}
+      - SHIELD_MCP_URL=http://mcp-server:9000/mcp
+      - SHIELD_AUDIT_LOG=/audit/agent.jsonl
+    volumes:
+      - audit:/audit
+    ports:
+      - "127.0.0.1:${SHIELD_AGENT_PORT:-8003}:8000"
+
+volumes:
+  audit:
