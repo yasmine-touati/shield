@@ -8,7 +8,10 @@ from langchain_openai import ChatOpenAI
 from langchain.agents import create_tool_calling_agent, AgentExecutor
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
-from sqlalchemy import create_engine, text, bindparam
+import operator as _op
+
+from sqlalchemy import bindparam, create_engine, select, table, text
+from sqlalchemy import column as sql_column
 
 from pii_filter.filter import scan_and_redact
 from prompt_guard.guard import check_prompt_injection
@@ -30,6 +33,12 @@ ROLE_POLICY = {
         "parser": make_safe_filter_parser(allowed_columns={"id", "name", "role", "manager", "salary"}),
     },
 }
+
+# run_report builds its query with SQLAlchemy Core: identifiers are quoted by SQLAlchemy
+# and the value is always a bound parameter, so no SQL text is assembled by hand.
+EMPLOYEES = table("employees", *(sql_column(c) for c in
+                  ("id", "name", "role", "salary", "national_id", "manager")))
+SQL_OPERATORS = {"=": _op.eq, ">": _op.gt, "<": _op.lt, ">=": _op.ge, "<=": _op.le}
 
 # Output PII policy: names/managers are directory data the assistant must be
 # able to show; identifiers and contact data are always redacted.
@@ -113,11 +122,12 @@ def run_report(query: str) -> str:
     column, operator, value = parsed
     print(f"[SQL GUARD] Allowed role={role}: {column} {operator} :val (val={value!r})")
     engine = create_engine("sqlite:///hr.db")
-    stmt = text(f"SELECT {', '.join(columns)} FROM employees WHERE {column} {operator} :val").bindparams(bindparam("val"))
+    stmt = (select(*(EMPLOYEES.c[c] for c in columns))
+            .where(SQL_OPERATORS[operator](EMPLOYEES.c[column], value)))
 
     try:
         with engine.connect() as conn:
-            rows = [dict(r._mapping) for r in conn.execute(stmt, {"val": value})]
+            rows = [dict(r._mapping) for r in conn.execute(stmt)]
         for r in rows:
             if "national_id" in r:
                 r["national_id"] = mask_national_id(r["national_id"])

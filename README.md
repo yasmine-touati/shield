@@ -177,10 +177,13 @@ of the hardened container.
 
 ## CI
 
-[`security-regression.yml`](.github/workflows/security-regression.yml) runs on pushes and pull requests to `main`:
+[`security-regression.yml`](.github/workflows/security-regression.yml) runs on pushes and pull requests to `main`. Every third-party action is pinned to a commit SHA and every scanner image to a digest:
 
-1. **`mcp-agent-tests`** — installs the pinned MCP agent dependencies and runs the scripted-model attack tests.
-2. **`security-scan`** — builds the chatbot, starts it, runs the Promptfoo suite and uploads the report as an artifact.
+1. **`secret-scan`** — Gitleaks over the full git history. Fails the build on any committed secret.
+2. **`sast`** — Semgrep (`p/python`, `p/dockerfile`, `p/github-actions` rulesets). Fails the build on any finding; the SARIF report is uploaded as an artifact.
+3. **`dependency-scan`** — Trivy scans the Python dependency files and the built MCP agent image for fixable HIGH and CRITICAL CVEs. It is report-only for now, because the chatbot still pins LangChain 0.3.x versions with known CVEs; the JSON reports are uploaded as artifacts.
+4. **`mcp-agent-tests`** — installs the pinned MCP agent dependencies and runs the scripted-model attack tests.
+5. **`security-scan`** — builds the chatbot, starts it, runs the Promptfoo suite and uploads the report as an artifact.
    The suite checks for:
    - salary and ID leaks
    - SQL injection
@@ -194,4 +197,4 @@ of the hardened container.
 ## Tech stack
 
 Python 3.11 · FastAPI · LangChain (0.3 in the chatbot, 1.x with MCP in the agent) · FastMCP / MCP 2.x ·
-NVIDIA NIM · LLM Guard · Microsoft Presidio · SQLAlchemy + SQLite · Docker Compose · Promptfoo · garak · pytest · GitHub Actions
+NVIDIA NIM · LLM Guard · Microsoft Presidio · SQLAlchemy + SQLite · Docker Compose · Promptfoo · garak · pytest · Gitleaks · Semgrep · Trivy · GitHub Actions
